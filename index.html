@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Shtender plan maker</title>
+<meta name="claude:search" content="A woodworking plan maker for a shtender, a tabletop reading stand for a sefer or book. Enter the size of one board to get a plan with the fewest cuts, with an open front, a closed front or a drop-down door, or design a cabinet version with doors, shelves, a lift-up top and ornaments. Shows a turning 3D model on chalk-line blue, a cutting plan, dimensioned drawings and assembly steps, and saves a PDF. Also known as a book stand, lectern or podium designer.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Frank+Ruhl+Libre:wght@700&display=swap">
+<style>
+:root{color-scheme:light dark;--blue:light-dark(#2257ad,#173a72);--blue2:light-dark(#1a4690,#102a55);--bg:light-dark(#fff,#12161d);--ink:light-dark(#171b23,#e9edf4);--mute:light-dark(#5a6373,#a3adbd);--rule:light-dark(#d5dae3,#303846);--soft:light-dark(#eff2f7,#1c222c);--red:light-dark(#cc2b1d,#ff6a58);
+--d-ink:var(--ink);--d-line:light-dark(#333945,#1a1410);--d-dim:var(--mute);--d-hid:light-dark(#8a92a1,#6d5a42);--d-wood:light-dark(#f0dcba,#c9a878);--d-beyond:light-dark(#f8efe0,#8f7655);--d-deep:light-dark(#e2cdaa,#6e5a40);--d-cutwood:light-dark(#d6b27e,#e0bd88);--d-waste:light-dark(#e9ecf1,#262d39);--d-paper:var(--bg);--d-cut:light-dark(#cc2b1d,#e8402e);--d-oncut:#fff;--d-onwood:#171b23;--d-dimw:light-dark(#5f584c,#4a3c28);--d-orn:light-dark(#7a3d14,#4a2208);--d-tag:#171b23}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,sans-serif;line-height:1.08;margin:0;text-wrap:balance}h2{font-size:clamp(28px,4vw,38px);font-weight:600}h3{font-size:20px;font-weight:600}p{margin:0;max-width:68ch}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid #ffce3a;outline-offset:2px}
+.wrap{max-width:1320px;margin:auto;padding-inline:max(16px,3vw)}
+header{background:var(--blue);color:#fff}header .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;padding-block:16px}
+h1{font-size:clamp(28px,4vw,36px);font-weight:700;margin-right:auto}
+.modes{display:flex;background:var(--blue2);border-radius:8px;padding:4px}.modes label{position:relative;display:grid;place-items:center;min-height:44px;padding:0 18px;border-radius:6px;font-weight:600;cursor:pointer}.modes input,.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.modes label:has(:checked){background:#fff;color:#1a4690}label:has(:focus-visible){outline:3px solid #ffce3a;outline-offset:2px}
+.go{min-height:52px;padding:0 24px;border:0;border-radius:8px;background:#ffce3a;color:#1b1600;font-weight:600;font-size:17px}.go:hover{background:#ffd95f}.go:disabled{opacity:.55;cursor:default}
+.shop{background:linear-gradient(90deg,var(--blue) 50%,var(--soft) 50%)}
+.grid{max-width:1320px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) 384px}
+.left{background:var(--blue);color:#fff}.sticky{position:sticky;top:0;height:min(calc(100vh - 84px),800px);height:min(calc(100svh - 84px),800px);display:flex;flex-direction:column;padding:0 max(16px,3vw) 16px}
+#view{position:relative;flex:1;overflow:hidden;min-height:180px}#view canvas{position:absolute;inset:0;touch-action:pan-y;cursor:grab}#view canvas:active{cursor:grabbing}
+#labs b{position:absolute;width:28px;height:28px;margin:-14px;border-radius:50%;background:#fff;color:#1a4690;display:grid;place-items:center;font-size:15px;font-weight:600;pointer-events:none}
+#nogl{display:none;padding:40px 0}
+.tools{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}.tools button,.act{min-height:44px;min-width:44px;padding:0 13px;border-radius:7px;border:1px solid rgba(255,255,255,.45);background:none;color:#fff;font-weight:500}.tools button:hover{background:var(--blue2)}.btns{display:flex;gap:6px}
+.tools label{display:flex;align-items:center;gap:8px;min-height:44px}.tools input[type=range]{width:110px}
+.facts{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:8px 20px;margin:0 0 10px;border-top:1px solid rgba(255,255,255,.35);padding-top:12px}.facts div{display:flex;flex-direction:column-reverse}.facts dd{margin:0;font:600 clamp(22px,2.7vw,34px)/1.05 "Barlow Semi Condensed",Barlow,sans-serif;font-variant-numeric:tabular-nums}.facts dt{font-size:14px;opacity:.9}
+.panel{background:var(--soft);padding:18px max(16px,min(3vw,26px)) 40px}
+.panel details{border-bottom:1px solid var(--rule)}.panel summary{font:600 19px/1 "Barlow Semi Condensed",Barlow,sans-serif;min-height:52px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none}.panel summary::-webkit-details-marker{display:none}.panel summary::after{content:"";width:9px;height:9px;border:solid var(--mute);border-width:0 2px 2px 0;rotate:45deg;margin:-4px 5px 0}.panel details[open] summary::after{rotate:225deg;margin-top:4px}
+.panel details>div{padding-bottom:18px;display:grid;gap:14px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:2px 12px;align-items:center}.row>label,.lab{font-weight:500}.row input[type=text]{text-align:right;font-variant-numeric:tabular-nums}
+input[type=text],select{width:100%;height:44px;border:1px solid var(--rule);border-radius:7px;background:var(--bg);padding:0 11px;font-size:16px}input[aria-invalid=true]{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+.row input[type=range]{grid-column:1/-1}input[type=range]{width:100%;height:30px;margin:0;accent-color:light-dark(#2257ad,#7faaf0)}.tools input[type=range]{accent-color:#fff}
+.seg{border:0;margin:0;padding:0}.seg legend{font-weight:500;padding:0;margin-bottom:6px}.seg div{display:flex;flex-wrap:wrap;gap:6px}.seg label{position:relative;min-height:44px;padding:0 13px;display:grid;place-items:center;border:1px solid var(--rule);border-radius:7px;background:var(--bg);cursor:pointer}.seg label:has(:checked){background:light-dark(#2257ad,#3a6fc4);border-color:transparent;color:#fff}
+.chk{display:flex;gap:11px;align-items:center;min-height:44px;font-weight:500;cursor:pointer}.chk input{width:22px;height:22px;margin:0;flex:none;accent-color:light-dark(#2257ad,#7faaf0)}
+.hint{font-size:14px;color:var(--mute)}.acts{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:12px}.act{color:var(--ink);border-color:var(--rule);background:var(--bg)}.act:hover{border-color:var(--mute)}.act:disabled{opacity:.45;cursor:default}.act.main{background:light-dark(#2257ad,#3a6fc4);color:#fff;border-color:transparent;width:100%}
+#msgs{display:grid;gap:8px;margin:0;padding:0;list-style:none}#msgs li{padding:10px 13px;border-radius:7px;background:light-dark(#fff3cd,#4a3a0c);color:light-dark(#3b2c00,#ffeab0);font-size:15px}#msgs .err{background:light-dark(#ffe1dc,#551a12);color:light-dark(#6a1208,#ffd2ca)}#msgs .note{background:var(--bg);color:var(--ink)}#msgs:not(:empty){margin-bottom:12px}
+#say{position:fixed;z-index:9;bottom:max(16px,env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);width:max-content;max-width:min(560px,calc(100vw - 32px));background:#171b23;color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:13px 18px;font-weight:500;box-shadow:0 8px 28px rgba(0,0,0,.3)}#say:empty{display:none}
+nav{background:var(--blue2);color:#fff}nav .wrap{display:flex;gap:4px;overflow-x:auto}nav a{color:#fff;text-decoration:none;font-weight:500;min-height:48px;display:grid;place-items:center;padding:0 14px;flex:none}nav a:first-child{margin-left:-14px}nav a:hover{text-decoration:underline;text-underline-offset:4px}
+section.wrap{padding-block:clamp(30px,4.5vw,60px) 0}section h2+p{margin-top:8px;color:var(--mute)}section:last-of-type{padding-bottom:70px}
+.scroll{overflow-x:auto}.scroll svg{display:block;margin-inline:auto}svg text{font-family:Barlow,sans-serif}
+.stock{margin-top:26px}.stock h3{margin-bottom:8px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(28px,4vw,60px);margin-top:30px;align-items:start}
+ol.seq{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}.seq li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px}.seq i{font-style:normal;font-weight:600;width:28px;height:28px;border-radius:50%;background:var(--d-cut);color:#fff;display:grid;place-items:center;font-size:15px}
+table{border-collapse:collapse;width:100%;margin-top:10px;font-variant-numeric:tabular-nums}th{text-align:left;font-weight:500;color:var(--mute);font-size:14px;border-bottom:2px solid var(--ink)}td{border-bottom:1px solid var(--rule)}th,td{padding:9px 14px 9px 0;vertical-align:top}td:first-child{font-weight:600}
+.views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:26px}.views h3,.parts h3{margin-bottom:4px}.parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:34px 40px;margin-top:26px}
+.steps{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:28px 44px}.steps li{display:grid;grid-template-columns:44px minmax(0,1fr)}.steps b{font:600 34px/1 "Barlow Semi Condensed",Barlow,sans-serif;color:light-dark(#2257ad,#7faaf0)}.steps h3{margin:5px 0 6px}
+.toolsl{margin:12px 0 0;padding:0;list-style:none}.toolsl li{padding:9px 0;border-bottom:1px solid var(--rule)}
+@media(max-width:1000px){.grid{grid-template-columns:minmax(0,1fr) 330px}.views{grid-template-columns:repeat(2,minmax(0,1fr))}.facts{grid-template-columns:repeat(2,auto);justify-content:start;gap:8px 32px}}
+@media(max-width:719px){.shop{background:var(--soft)}.grid{display:block}.left{position:sticky;top:0;z-index:3}.sticky{position:static;height:46svh;min-height:300px;padding-bottom:8px}.tools{gap:6px 10px}.tools input[type=range]{width:74px}.facts{grid-template-columns:repeat(4,auto);justify-content:space-between;gap:6px;padding-top:7px;margin-bottom:4px}.facts dd{font-size:18px}.facts dt{font-size:13px}.hidem{display:none!important}
+.two,.views{grid-template-columns:minmax(0,1fr)}.go{width:100%}.modes{width:100%}.modes label{flex:1;padding:0 8px}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);font-weight:400}}
+@media(max-height:560px) and (max-width:719px){.left{position:static}}
+</style></head><body>
+<header><div class="wrap"><h1>Shtender plan maker</h1>
+<div class="modes" role="radiogroup" aria-label="Kind of stand"><label><input type="radio" name="mode" id="mode-board" value="board">One board</label><label><input type="radio" name="mode" id="mode-cabinet" value="cabinet">Cabinet</label></div>
+<button class="go" id="pdf" disabled>Download PDF plan</button></div></header>
+<div class="shop"><div class="grid"><div class="left"><div class="sticky">
+<div id="view" aria-label="3D model. Drag to turn it."><div id="labs"></div><p id="nogl">The 3D view needs WebGL, which this browser has switched off. The drawings and the plan below still work.</p></div>
+<dl class="facts" id="facts"></dl>
+<div class="tools"><div class="btns hidem"><button data-view="corner">Corner</button><button data-view="front">Front</button><button data-view="side">Side</button><button data-view="back">Back</button></div><div class="btns"><button data-zoom="1.2" aria-label="Zoom in">+</button><button data-zoom=".83" aria-label="Zoom out">&minus;</button></div>
+<label>Take apart <input type="range" id="explode" min="0" max="1" step=".01" value="0"></label><label id="openL">Open <input type="range" id="open" min="0" max="1" step=".01" value="0"></label><label><input type="checkbox" id="showBook" style="width:20px;height:20px;accent-color:#fff">Sefer</label></div>
+</div></div>
+<div class="panel"><ul id="msgs"></ul><div class="acts"><button class="act" id="undo">Undo</button><button class="act" id="redo">Redo</button><button class="act" id="reset">Start over</button></div><div id="ctl"></div></div></div></div>
+<nav aria-label="Plan"><div class="wrap"><a href="#cutting">Cutting plan</a><a href="#drawings">Drawings</a><a href="#parts">Parts</a><a href="#assembly">Assembly</a><a href="#supplies">Supplies</a></div></nav>
+<div id="say" role="status"></div>
+<main>
+<section class="wrap" id="cutting"><h2>Cutting plan</h2><p id="cutp"></p><div id="stocks"></div><div class="two" id="cut2"><div id="seqbox"><h3>Cuts in order</h3><ol class="seq" id="seq"></ol></div><div><h3>Cut list</h3><table class="stack" id="list"></table></div></div></section>
+<section class="wrap" id="drawings"><h2>Drawings</h2><p>Dashed lines are hidden parts. In the section, the darker parts are cut through.</p><div class="views" id="views"></div></section>
+<section class="wrap" id="parts"><h2>Parts</h2><p id="partp"></p><div class="parts" id="partg"></div></section>
+<section class="wrap" id="assembly"><h2>Assembly</h2><ol class="steps" id="steps"></ol></section>
+<section class="wrap" id="supplies"><h2>Supplies and tools</h2><div class="two"><table id="buy"></table><div><h3>Tools</h3><ul class="toolsl" id="tools"></ul></div></div></section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.0/jspdf.umd.min.js"></script>
+<script src="model.js"></script><script src="draw.js"></script><script src="view3d.js"></script><script src="pdf.js"></script><script src="app.js"></script>
+</body></html>

@@ -1,0 +1,7 @@
+{
+  "name": "simple-shtender",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Interactive woodworking plans for a shtender, a tabletop reading stand",
+  "scripts": { "test": "node --test" }
+}
