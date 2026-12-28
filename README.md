@@ -2,11 +2,13 @@
 
 An interactive page that makes woodworking plans for a shtender, a tabletop reading stand for a sefer or book. Enter the one board you have and get a plan with the fewest cuts, or design a cabinet version with doors, storage and ornaments.
 
+**[Open the plan maker](https://ethanpil.github.io/simple-shtender/)**
+
 ![A one-board shtender with a drop-down door in the plan maker](docs/one-board-drop-door.png)
 
 ## Installation
 
-There is nothing to install or build. You need a browser with WebGL, and an internet connection for three.js, jsPDF and the fonts, which load from public CDNs.
+To use the plan maker, open the [live site](https://ethanpil.github.io/simple-shtender/). To run your own copy, there is nothing to install or build. You need a browser with WebGL, and an internet connection for three.js, jsPDF and the fonts, which load from public CDNs.
 
 1. Clone or download this repository.
 2. Open `index.html` in the browser.
@@ -94,4 +96,6 @@ npm test
 
 The tests build 1,500 random designs. They check that pieces fit the stock, that solid parts don't collide, and that the drop-down door swings freely.
 
-<!-- TODO: Add a License section and a LICENSE file once a license is chosen. -->
+## License
+
+MIT. See [LICENSE](LICENSE).

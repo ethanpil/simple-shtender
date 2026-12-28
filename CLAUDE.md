@@ -18,6 +18,7 @@ Static page, no build step. Read "How it works" in `README.md` for the file map.
 - No seven-branched menorah among the motifs, by choice, because of the halachic questions about copying the Temple's.
 
 ## Hosting
+- Live site: GitHub Pages, deployed from `main`, folder `/ (root)`. A push to `main` updates it.
 - Also runs as a claude.ai artifact, where a plain download is blocked: `app.js` uses `claude.use('downloads')` there and a normal link elsewhere.
 - three.js is pinned to r128 from cdnjs because the page uses plain scripts and that version's API (`outputEncoding`). Later releases renamed the colour settings, so an upgrade needs changes in `view3d.js`.
 

@@ -2,7 +2,13 @@
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [0.2.0] - 2026-12-28
+## [Unreleased]
+
+### Added
+- MIT license.
+- Link to the live site in the README.
+
+## [0.2.0] - 2026-12-28 (902e0a7)
 
 ### Added
 - One-board design with a drop-down door.
